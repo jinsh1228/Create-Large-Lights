@@ -63,6 +63,8 @@ public final class FloodlightDemo {
     private static final List<BlockPos> POWER = new ArrayList<>();
     private static boolean started;
     private static int ticks = -1;
+    /** Set when the server has built the hall; a slow server would otherwise let the tick-timed checks run first. */
+    private static volatile boolean built;
 
     private FloodlightDemo() {
     }
@@ -110,6 +112,7 @@ public final class FloodlightDemo {
         if (!enabled() || mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) {
             return;
         }
+        if (ticks == 20 && !built) return;
         ticks++;
         var server = mc.getSingleplayerServer();
         if (ticks == 20) {
@@ -347,7 +350,10 @@ public final class FloodlightDemo {
         view(level.getServer(), CONSOLE.getCenter().add(0, 1, -2), CONSOLE.getCenter());
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(LightingFeature.LIGHTING_LINK.get()));
         LinkAction.resolve(player, CONSOLE).perform(player);
+        // CMS 1.7.1 limits the wrench to Reach.WRENCH_ALLOWED (17 blocks), so walk up to the ceiling fixture.
+        view(level.getServer(), CENTER_LIGHT.getCenter().add(0, -3, 0), CENTER_LIGHT.getCenter());
         LinkAction.resolve(player, CENTER_LIGHT).perform(player);
+        view(level.getServer(), CONSOLE.getCenter().add(0, 1, -2), CONSOLE.getCenter());
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         check(center.controller() == console && center.beam().strength() > 0,
                 "the LED Tuning Wrench links and lights a fixture with a freshly formed console");
@@ -672,6 +678,7 @@ public final class FloodlightDemo {
             POWER.add(pos.west());
         }
         power(level, true);
+        built = true;
     }
 
     private static void aim(ServerLevel level, BlockPos pos, int spread, Vec3 target) {

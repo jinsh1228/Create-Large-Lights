@@ -83,6 +83,8 @@ public final class ShapeLightingDemo {
     };
     private static boolean started;
     private static volatile boolean linkRequested;
+    /** Set when the server has built the scene; a slow server would otherwise let the tick-timed checks run first. */
+    private static volatile boolean built;
     private static boolean linked;
     private static int linkAttempts;
     private static int ticks = -1;
@@ -146,6 +148,7 @@ public final class ShapeLightingDemo {
         if (!enabled() || mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) {
             return;
         }
+        if (ticks == 20 && !built) return;
         ticks++;
         var server = mc.getSingleplayerServer();
         if (!GPU_TRIAL) {
@@ -271,6 +274,7 @@ public final class ShapeLightingDemo {
             level.setBlock(VANILLA_TEST, Blocks.SEA_LANTERN.defaultBlockState(), Block.UPDATE_ALL);
         }
         LogUtils.getLogger().info("SHAPE scene built at Y{}; only fixture light, bars x-12, fence x-8, bottom slabs x-4, top slabs x0, stairs x4, cubes x8, double slabs x12", FLOOR);
+        built = true;
     }
 
     private static BlockState connected(BlockState state) {
