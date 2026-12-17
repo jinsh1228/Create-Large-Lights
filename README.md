@@ -2,7 +2,7 @@
 
 体育館・アリーナ・スタジアム向けの「投光器」を追加する [Create: Media Systems](https://github.com/haruyq/Create-Media-Systems) のアドオンです。
 
-ビルド済みJARは [GitHub Releases](https://github.com/jinsh1228/Create-Large-Lights/releases/latest) からダウンロードできます。対応するCMSのコミットは下の「ビルド」を参照してください。
+導入に必要なMODと最新JAR（1.1.1）のダウンロードは[配布案内](dist/README.md)にあります。対応するCMSのコミットは下の「ビルド」を参照してください。
 
 バニラの光源は半径15ブロックまでしか届かないため、高い天井から床を照らすことができません。
 CLLの投光器は、ブロックの実モデルとテクスチャの透明部分に合わせて、独自のGPU描画で光と影を重ねます。

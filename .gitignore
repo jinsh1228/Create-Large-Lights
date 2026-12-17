@@ -10,4 +10,5 @@ libs/
 run-demo/
 run-shapes/
 run-gpu-demo/
-dist/
+dist/*
+!dist/README.md
